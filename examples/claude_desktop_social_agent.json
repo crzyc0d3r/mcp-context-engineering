@@ -1,0 +1,13 @@
+{
+  "_comment": "Social-media agent: load ONLY the 'social' tool group. Replace /ABSOLUTE/PATH with the path to your checkout. Drop this into your MCP client's server config (e.g. Claude Desktop's claude_desktop_config.json).",
+  "mcpServers": {
+    "web-data-social": {
+      "command": "python",
+      "args": ["/ABSOLUTE/PATH/mcp-context-engineering/scripts/run_server.py"],
+      "env": {
+        "GROUPS": "social",
+        "STRIP_MARKDOWN": "true"
+      }
+    }
+  }
+}

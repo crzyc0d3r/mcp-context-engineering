@@ -1,0 +1,13 @@
+{
+  "_comment": "Price-monitor agent: hand-pick just three e-commerce tools for laser-focused context. Replace /ABSOLUTE/PATH with the path to your checkout.",
+  "mcpServers": {
+    "web-data-prices": {
+      "command": "python",
+      "args": ["/ABSOLUTE/PATH/mcp-context-engineering/scripts/run_server.py"],
+      "env": {
+        "TOOLS": "web_data_amazon_product,web_data_ebay_product,web_data_google_shopping",
+        "STRIP_MARKDOWN": "true"
+      }
+    }
+  }
+}

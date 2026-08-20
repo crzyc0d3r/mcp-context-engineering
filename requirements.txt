@@ -1,0 +1,10 @@
+# Runtime dependency: the official Model Context Protocol Python SDK.
+# https://github.com/modelcontextprotocol/python-sdk
+# Pinned to the 1.x line, which ships the stable low-level Server API this
+# project uses. (2.x reorganised the high-level helpers.)
+mcp>=1.4,<2
+
+# Optional: install tiktoken for exact token counts in the report/estimator
+# (run `python scripts/token_report.py --tiktoken`). The project works fully
+# offline without it, using a built-in heuristic estimator.
+# tiktoken>=0.7

@@ -1,0 +1,12 @@
+{
+  "_comment": "PRO_MODE loads the ENTIRE catalog - the un-scoped baseline this project exists to improve on. Useful for comparison; not recommended for a focused agent. Replace /ABSOLUTE/PATH with the path to your checkout.",
+  "mcpServers": {
+    "web-data-all": {
+      "command": "python",
+      "args": ["/ABSOLUTE/PATH/mcp-context-engineering/scripts/run_server.py"],
+      "env": {
+        "PRO_MODE": "true"
+      }
+    }
+  }
+}
