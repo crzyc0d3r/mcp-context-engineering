@@ -1,8 +1,8 @@
-# mcp-context-engineering
+# Context engineering for MCP servers
 
-A small, runnable project that demonstrates **context engineering for MCP
-servers**: keeping a Model Context Protocol server's footprint in the model's
-context window small, so agents are cheaper and more accurate.
+Measure how much of a model’s context window goes to tool definitions and results. This Model Context Protocol (MCP) server demonstrates two ways to reduce that overhead.
+
+[Run the project](#quick-start) · [Code map](#code-map)
 
 ## The problem
 
@@ -107,32 +107,7 @@ which quantifies both wins without touching the network.
 
 ## Data flow
 
-```mermaid
-flowchart TD
-    subgraph Config["Configuration (env vars)"]
-        E["PRO_MODE / GROUPS / TOOLS<br/>STRIP_MARKDOWN"]
-    end
-
-    E --> RC["context_config.resolve_context()"]
-    TG["tool_groups.py<br/>(group -> tool names)"] --> RC
-    RC -->|"scoped list of tool names"| SRV["server.py (MCP Server)"]
-    TC["tool_catalog.py<br/>(name -> description, schema, handler)"] --> SRV
-
-    subgraph MCP["MCP session (stdio)"]
-        CLIENT["MCP client / LLM agent"]
-        SRV
-    end
-
-    SRV -->|"tools/list: ONLY scoped definitions"| CLIENT
-    CLIENT -->|"tools/call(name, args)"| SRV
-    SRV -->|"handler() output"| STRIP["strip_markdown.py<br/>(markdown tools only)"]
-    STRIP -->|"trimmed text"| CLIENT
-
-    RC -.offline.-> REPORT["scripts/token_report.py"]
-    TC -.offline.-> REPORT
-    TU["token_utils.py"] -.-> REPORT
-    REPORT -.-> OUT["savings tables"]
-```
+![Context engineering for MCP servers · Architecture and data flow](docs/architecture.svg)
 
 ## Quick start
 
