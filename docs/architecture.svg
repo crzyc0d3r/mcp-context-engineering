@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1043" height="932" viewBox="0 0 1043 932" role="img" aria-labelledby="title description">
+  <title id="title">Context engineering for MCP servers · Architecture and data flow</title>
+  <desc id="description">PRO_MODE / GROUPS / TOOLS STRIP_MARKDOWN → context_config.resolve_context(). tool_groups.py (group -&gt; tool names) → context_config.resolve_context(). context_config.resolve_context() → server.py (MCP Server) (scoped list of tool names). tool_catalog.py (name -&gt; description, schema, handler) → server.py (MCP Server). server.py (MCP Server) → MCP client / LLM agent (tools/list: ONLY scoped definitions). MCP client / LLM agent → server.py (MCP Server) (tools/call(name, args)). server.py (MCP Server) → strip_markdown.py (markdown tools only) (handler() output). strip_markdown.py (markdown tools only) → MCP client / LLM agent (trimmed text). context_config.resolve_context() → scripts/token_report.py (offline). tool_catalog.py (name -&gt; description, schema, handler) → scripts/token_report.py (offline). token_utils.py → scripts/token_report.py. scripts/token_report.py → savings tables.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-tune" class="glyph"><path d="M5 10h21m10 0h7M5 24h7m10 0h21M5 38h19m10 0h9"/><circle cx="31" cy="10" r="5"/><circle cx="17" cy="24" r="5"/><circle cx="29" cy="38" r="5"/></g>
+  </defs>
+  <rect x="1" y="1" width="1041" height="930" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <rect class="panel" x="536" y="410" width="447" height="462" rx="17"/>
+    <rect class="panel" x="301" y="8" width="324" height="181" rx="17"/>
+    <g class="gray"><path d="M538.63,169.5 C568.07,188.57 601.43,210.18 629.58,228.42" class="edge-bg"/><path d="M538.63,169.5 C568.07,188.57 601.43,210.18 629.58,228.42" class="edge"/><polygon class="arrow" points="631.32,225.25 638,233.88 627.4,231.3"/></g>
+    <g class="gray"><path d="M758.27,157.72 C746.53,177.82 731.94,202.8 719.54,224.05" class="edge-bg"/><path d="M758.27,157.72 C746.53,177.82 731.94,202.8 719.54,224.05" class="edge"/><polygon class="arrow" points="722.82,225.59 714.51,232.67 716.59,221.95"/></g>
+    <g class="gray"><path d="M693,304.96 C693,344.92 693,412.06 693,457.42" class="edge-bg"/><path d="M693,304.96 C693,344.92 693,412.06 693,457.42" class="edge"/><polygon class="arrow" points="696.6,457.37 693,467.67 689.39,457.37"/></g>
+    <g class="gray"><path d="M385.01,320.45 C403.42,347.3 428.99,379.59 458,402 492.67,428.79 535.4,450.2 574.87,466.41" class="edge-bg"/><path d="M385.01,320.45 C403.42,347.3 428.99,379.59 458,402 492.67,428.79 535.4,450.2 574.87,466.41" class="edge"/><polygon class="arrow" points="575.95,462.96 584.18,470.14 573.27,469.66"/></g>
+    <g class="gray"><path d="M658.16,540.29 C638.09,561.97 614.76,592.08 604,624 593.21,656.01 592.95,668.08 604,700 613.45,727.33 632.22,753.11 650.35,773.49" class="edge-bg"/><path d="M658.16,540.29 C638.09,561.97 614.76,592.08 604,624 593.21,656.01 592.95,668.08 604,700 613.45,727.33 632.22,753.11 650.35,773.49" class="edge"/><polygon class="arrow" points="652.99,771.03 657.33,781.04 647.69,775.93"/></g>
+    <g class="gray"><path d="M727.72,783.72 C746.33,761.81 768.07,731.46 778,700 788.16,667.79 788.44,656.13 778,624 769.29,597.2 751.89,571.42 735.08,550.91" class="edge-bg"/><path d="M727.72,783.72 C746.33,761.81 768.07,731.46 778,700 788.16,667.79 788.44,656.13 778,624 769.29,597.2 751.89,571.42 735.08,550.91" class="edge"/><polygon class="arrow" points="732.35,553.26 728.42,543.08 737.84,548.58"/></g>
+    <g class="gray"><path d="M556.24,522.8 C498.96,531.84 440.67,545.02 419,563 404.6,574.94 395.33,592.88 389.38,610.16" class="edge-bg"/><path d="M556.24,522.8 C498.96,531.84 440.67,545.02 419,563 404.6,574.94 395.33,592.88 389.38,610.16" class="edge"/><polygon class="arrow" points="392.85,611.16 386.43,619.98 385.94,609.08"/></g>
+    <g class="gray"><path d="M395.47,700.42 C406.55,721.32 423.14,746.09 445,761 473.81,780.67 508.42,793.54 542.59,801.94" class="edge-bg"/><path d="M395.47,700.42 C406.55,721.32 423.14,746.09 445,761 473.81,780.67 508.42,793.54 542.59,801.94" class="edge"/><polygon class="arrow" points="543.1,798.36 552.33,804.18 541.49,805.39"/></g>
+    <g class="violet"><path d="M620.36,304.96 C528.12,347.44 369.22,420.62 271.31,465.71" class="edge-bg"/><path d="M620.36,304.96 C528.12,347.44 369.22,420.62 271.31,465.71" class="edge dash"/><polygon class="arrow" points="272.94,468.93 262.08,469.96 269.93,462.38"/></g>
+    <g class="violet"><path d="M317.15,320.14 C311.35,327.75 305.48,335.56 300,343 271.22,382.1 239.52,427.34 216.87,460.06" class="edge-bg"/><path d="M317.15,320.14 C311.35,327.75 305.48,335.56 300,343 271.22,382.1 239.52,427.34 216.87,460.06" class="edge dash"/><polygon class="arrow" points="220.01,461.85 211.19,468.27 214.08,457.75"/></g>
+    <g class="violet"><path d="M110.61,304.96 C125.77,345.18 151.3,412.94 168.4,458.3" class="edge-bg"/><path d="M110.61,304.96 C125.77,345.18 151.3,412.94 168.4,458.3" class="edge dash"/><polygon class="arrow" points="171.77,457.02 172.03,467.93 165.02,459.56"/></g>
+    <g class="violet"><path d="M171.03,540.42 C161.26,562.21 148.38,590.95 137.65,614.91" class="edge-bg"/><path d="M171.03,540.42 C161.26,562.21 148.38,590.95 137.65,614.91" class="edge dash"/><polygon class="arrow" points="141.05,616.13 133.55,624.06 134.47,613.19"/></g>
+    <rect fill="var(--cluster)" x="348" y="12" width="230" height="34" rx="8"/><text x="463" y="34.6" class="head">Configuration (env vars)</text>
+    <rect fill="var(--cluster)" x="663.5" y="414" width="192" height="34" rx="8"/><text x="759.5" y="436.6" class="head">MCP session (stdio)</text>
+    <g class="blue"><rect class="node" x="321" y="70" width="284" height="99" rx="14"/><circle class="well" cx="352" cy="119.5" r="20"/><use xlink:href="#i-doc" transform="translate(338.8,106.3) scale(.55)"/><text x="484" y="102.5" class="main">PRO_MODE / GROUPS /</text><text x="484" y="125.5" class="main">TOOLS</text><text x="484" y="148.5" class="sub">STRIP_MARKDOWN</text></g>
+    <g class="violet"><rect class="node" x="514.5" y="236.5" width="357" height="68" rx="14"/><circle class="well" cx="545.5" cy="270.5" r="20"/><use xlink:href="#i-tune" transform="translate(532.3,257.3) scale(.55)"/><text x="714" y="276.5" class="main">context_config.resolve_context()</text></g>
+    <g class="blue"><rect class="node" x="645" y="81.5" width="270" height="76" rx="14"/><circle class="well" cx="676" cy="119.5" r="20"/><use xlink:href="#i-code" transform="translate(662.8,106.3) scale(.55)"/><text x="801" y="114" class="main">tool_groups.py</text><text x="801" y="137" class="sub">(group -&gt; tool names)</text></g>
+    <g class="blue"><rect class="node" x="556.5" y="472" width="273" height="68" rx="14"/><circle class="well" cx="587.5" cy="506" r="20"/><use xlink:href="#i-code" transform="translate(574.3,492.8) scale(.55)"/><text x="714" y="512" class="main">server.py (MCP Server)</text></g>
+    <g class="blue"><rect class="node" x="223" y="221" width="264" height="99" rx="14"/><circle class="well" cx="254" cy="270.5" r="20"/><use xlink:href="#i-code" transform="translate(240.8,257.3) scale(.55)"/><text x="376" y="253.5" class="main">tool_catalog.py</text><text x="376" y="276.5" class="sub">(name -&gt; description,</text><text x="376" y="299.5" class="sub">schema, handler)</text></g>
+    <g class="violet"><rect class="node" x="556.5" y="784" width="279" height="68" rx="14"/><circle class="well" cx="587.5" cy="818" r="20"/><use xlink:href="#i-chip" transform="translate(574.3,804.8) scale(.55)"/><text x="717" y="824" class="main">MCP client / LLM agent</text></g>
+    <g class="blue"><rect class="node" x="242.5" y="624" width="273" height="76" rx="14"/><circle class="well" cx="273.5" cy="662" r="20"/><use xlink:href="#i-code" transform="translate(260.3,648.8) scale(.55)"/><text x="400" y="656.5" class="main">strip_markdown.py</text><text x="400" y="679.5" class="sub">(markdown tools only)</text></g>
+    <g class="green"><rect class="node" x="47" y="472" width="278" height="68" rx="14"/><circle class="well" cx="78" cy="506" r="20"/><use xlink:href="#i-bars" transform="translate(64.8,492.8) scale(.55)"/><text x="207" y="512" class="main">scripts/token_report.py</text></g>
+    <g class="blue"><rect class="node" x="-0" y="236.5" width="196" height="68" rx="14"/><circle class="well" cx="31" cy="270.5" r="20"/><use xlink:href="#i-code" transform="translate(17.8,257.3) scale(.55)"/><text x="119" y="276.5" class="main">token_utils.py</text></g>
+    <g class="ink"><rect class="node" x="18.5" y="628" width="197" height="68" rx="14"/><circle class="well" cx="49.5" cy="662" r="20"/><use xlink:href="#i-check" transform="translate(36.3,648.8) scale(.55)"/><text x="138" y="668" class="main">savings tables</text></g>
+    <g class="gray"><rect class="pill" x="697" y="347" width="161" height="51" rx="10"/><text x="777.5" y="367.6" class="badge">scoped list of tool</text><text x="777.5" y="388.6" class="badge">names</text></g>
+    <g class="gray"><rect class="pill" x="608" y="636.5" width="164" height="51" rx="10"/><text x="690" y="657.1" class="badge">tools/list: ONLY</text><text x="690" y="678.1" class="badge">scoped definitions</text></g>
+    <g class="gray"><rect class="pill" x="789.73" y="636.5" width="146" height="51" rx="10"/><text x="862.73" y="657.1" class="badge">tools/call(name,</text><text x="862.73" y="678.1" class="badge">args)</text></g>
+    <g class="gray"><rect class="pill" x="423" y="567" width="149" height="30" rx="10"/><text x="497.5" y="587.6" class="badge">handler() output</text></g>
+    <g class="gray"><rect class="pill" x="449" y="727" width="123" height="30" rx="10"/><text x="510.5" y="747.6" class="badge">trimmed text</text></g>
+    <g class="violet"><rect class="pill" x="533.01" y="357.5" width="72" height="30" rx="10"/><text x="569.01" y="378.1" class="badge">offline</text></g>
+    <g class="violet"><rect class="pill" x="304" y="357.5" width="72" height="30" rx="10"/><text x="340" y="378.1" class="badge">offline</text></g>
+  </g>
+</svg>
